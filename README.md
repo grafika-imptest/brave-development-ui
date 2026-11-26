@@ -1,5 +1,7 @@
 # Brave Development — UI refinement
 
+> **Nasazení Upravené verze na ostrý web:** viz [PRO-KODERA.md](PRO-KODERA.md).
+
 Citlivé UI vylepšení šablony **Brave Development** (IMPnet, PHP/Nette + UIkit 3.17)
 nad demo webem <https://demo.bravedevelopment.cz/>. Nejde o redesign: logo, barvy,
 písmo Poppins, obsah, pořadí sekcí, struktura stránek i všechny funkce zůstávají.
