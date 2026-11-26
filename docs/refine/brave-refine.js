@@ -649,7 +649,10 @@
 	var POI_CAT = { 'Občanská vybavenost': /bus-stop|school|teddy|store|cart|pill|hospital|pharmacy/, 'Aktivity v okolí': /silverware|church|coffee|food|theater/, 'Sportoviště': /basketball|soccer|run|dumbbell|weight|bike|swim|tennis/, 'Přírodní zajímavosti': /tree|pine|flower|nature|park|water/ };
 	var projectCard = null;
 	function getProjectCard() {
-		if (!projectCard) projectCard = fetch(BASE + '/_data/do-map-main-markers.json', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
+		// body mapy na stránce (homepage: map-main, Lokalita: map-contact) — karta projektu = bod bez kategorie
+		var ep = document.querySelector('[data-map-markers-endpoint]');
+		var url = ep ? ep.getAttribute('data-map-markers-endpoint') : BASE + '/?do=map-main-markers';
+		if (!projectCard) projectCard = fetch(url, { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
 			var m = (list || []).find(function (x) { return !x.categories || !x.categories.length; });
 			return m && m.content ? m.content : null;
 		}).catch(function () { return null; });
@@ -764,7 +767,8 @@
 			});
 			var s = document.createElement('script');
 			s.type = 'module';
-			s.src = BASE + '/www/assets/panorama360.js';
+			var mod = doc.querySelector('script[type="module"][src*="panorama360"]'); // stejný modul jako na homepage
+			s.src = mod ? mod.getAttribute('src') : BASE + '/www/assets/panorama360.js';
 			document.body.appendChild(s);
 			panoAttract(wrap);
 		}).catch(function () {});
